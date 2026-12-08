@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add PayPal checkout with app switch to your iOS app</title>
+<meta name="description" content="Choose your integration and AI tool, then paste one prompt. Your AI agent does the integration.">
+<style>
+:root{--bg:#fff;--ink:#000;--muted:#4a4a4a;--line:#d9d9d9;--blue:#002991;--chip:#f2f2f2;--btn:#000;--btnink:#fff;--box:#000;--boxink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#fff;--muted:#b8b8b8;--line:#2e2e2e;--blue:#60cdff;--chip:#1a1a1a;--btn:#fff;--btnink:#000;--box:#0d0d0d;--boxink:#fff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "PayPal Pro Book","Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:72px 0 28px}
+h1,h2,h3{font-family:"PayPal Pro Black","Century Gothic","Futura","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800}
+h1{font-size:clamp(36px,7.4vw,76px);line-height:1;letter-spacing:-.035em;margin:0 auto 18px;max-width:880px}
+h1 em{font-style:normal;color:var(--blue)}
+.hero p{font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:0 auto;max-width:560px}
+main{padding:8px 0 80px}
+.step{margin-top:44px;text-align:center}
+.step h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.02em;margin:0 0 18px;line-height:1.1}
+.step h2 .n{color:var(--blue);margin-right:8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));text-align:left}
+.card{position:relative;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:22px;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:hover:not([disabled]){border-color:var(--ink);transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card[aria-pressed="true"]{border:2.5px solid var(--ink);padding:21px}
+.card[disabled]{cursor:not-allowed;opacity:.55}
+.card h3{margin:14px 0 2px;font-size:21px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.badge{position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;font-family:Helvetica,Arial,sans-serif}
+.badge.ready{background:var(--ink);color:var(--bg)}
+.badge.soon{background:var(--chip);color:var(--ink)}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:800 15px "PayPal Pro Black","Century Gothic","Helvetica Neue",Helvetica,Arial,sans-serif}
+#panel[hidden]{display:none}
+.lead{margin:0 0 14px;color:var(--muted)}
+.codebox{position:relative;text-align:left;background:var(--box);color:var(--boxink);border-radius:20px;padding:20px 20px 20px 22px;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.copy{float:right;margin:-4px -4px 10px 14px;border:0;border-radius:999px;padding:11px 22px;font:700 15px/1 "PayPal Pro Bold",Helvetica,Arial,sans-serif;color:var(--btnink);background:var(--btn);cursor:pointer;position:sticky;top:8px}
+.codebox .copy{background:#fff;color:#000}
+@media (prefers-color-scheme:dark){.codebox .copy{background:#fff;color:#000}}
+.copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.copy.done{background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.copy.done{color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Add PayPal checkout with <em>app switch</em> to your iOS app</h1>
+    <p>Choose your integration and your AI tool. Paste one prompt. Your AI agent does the integration.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <h2 id="s1"><span class="n">1</span>Integration</h2>
+    <div class="grid" role="group" aria-label="Integration">
+      <button class="card" aria-pressed="true" type="button">
+        <span class="badge ready">Available</span><div class="ico">iOS</div>
+        <h3>PayPal Native SDK</h3><p>iOS, one-time checkout with app switch</p>
+      </button>
+      <button class="card" disabled aria-disabled="true" type="button">
+        <span class="badge soon">Coming soon</span><div class="ico">BT</div>
+        <h3>Braintree Native SDK</h3><p>Native app switch with Braintree</p>
+      </button>
+      <button class="card" disabled aria-disabled="true" type="button">
+        <span class="badge soon">Coming soon</span><div class="ico">API</div>
+        <h3>Using APIs</h3><p>Direct API integration</p>
+      </button>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <h2 id="s2"><span class="n">2</span>AI tool</h2>
+    <div class="grid" role="group" aria-label="AI tool">
+      <button class="card" data-agent="claude" aria-pressed="false" type="button"><div class="ico">C</div><h3>Claude Code</h3></button>
+      <button class="card" data-agent="chatgpt" aria-pressed="false" type="button"><div class="ico">G</div><h3>ChatGPT</h3></button>
+      <button class="card" data-agent="cursor" aria-pressed="false" type="button"><div class="ico">&#9650;</div><h3>Cursor</h3></button>
+    </div>
+  </section>
+
+  <section class="step" id="panel" hidden aria-live="polite" aria-labelledby="s3">
+    <h2 id="s3"><span class="n">3</span>Paste this into <span id="agentname"></span></h2>
+    <p class="lead">Paste the prompt below.</p>
+    <div class="codebox"><button class="copy" id="copy" type="button">Copy prompt</button><span id="prompt"></span></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var RAW='https://raw.githubusercontent.com/vkspune/switchpilot/main/skills/switchpilot/';
+  var SKILL=[
+    'Get the SwitchPilot skill from https://github.com/vkspune/switchpilot. Read skills/switchpilot/SKILL.md first, then every file in skills/switchpilot/references/, and follow the workflow in SKILL.md exactly.',
+    'Raw files:',
+    RAW+'SKILL.md',
+    RAW+'references/ppcp-native-ios-onetime.md',
+    RAW+'references/payment-button-ios.md',
+    RAW+'references/native-sandbox-testing.md',
+    RAW+'references/new-merchant-checklist.md',
+    RAW+'references/onboarding-runbook.md',
+    RAW+'references/pitfalls.md',
+    '',
+    'Integration: PayPal Native SDK, iOS (paypal-ios 3.x), one-time checkout, sandbox only.',
+    ''
+  ];
+  var END='Never ask me to paste passwords or secrets into this chat; tell me when I need to sign in somewhere myself. Do not say app switch works until my own logs show it.';
+  var P={
+    claude:['Add PayPal checkout with app switch to the iOS app in this folder.',''].concat(SKILL,[
+      'Do the work yourself in this folder and run the commands you can. Clone the skill into a temporary folder outside this project. Ask me only what you cannot find in the project: whether I already have an https domain for Universal Links, and my Apple Team ID if it is not in the project. '+END,
+      '','Finish with a report: what you changed, what you verified, what is NOT verified, and the exact commands to run on my Mac.']),
+    cursor:['Add PayPal checkout with app switch to the iOS app in this workspace. Use Agent mode.',''].concat(SKILL,[
+      'Edit the files in this workspace directly and run terminal commands where you can. Keep the skill outside this workspace (temporary folder). Ask me only what you cannot find in the project: whether I already have an https domain for Universal Links, and my Apple Team ID if it is not in the project. '+END,
+      '','Finish with a summary of the changed files, what is verified, what is NOT verified, and the exact commands to run on my Mac.']),
+    chatgpt:['I want to add PayPal checkout with app switch to my iOS app. You cannot see my project or run commands on my Mac, so work with me step by step.',''].concat(SKILL,[
+      'First ask me to paste the files you need (project file list, the checkout view, Info.plist, entitlements). Then give me the complete changed files and the exact Mac Terminal commands, one step at a time. Ask me only: whether I already have an https domain for Universal Links, and my Apple Team ID. '+END,
+      '','At the end list what I must verify myself on my Mac.'])
+  };
+  var PROMPT='';
+  var NAMES={claude:'Claude Code',chatgpt:'ChatGPT',cursor:'Cursor'};
+  var btns=[].slice.call(document.querySelectorAll('[data-agent]')),
+      panel=document.getElementById('panel'), pr=document.getElementById('prompt'),
+      nm=document.getElementById('agentname'), copy=document.getElementById('copy');
+  function show(key,scroll){
+    if(!NAMES[key]) return;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.agent===key))});
+    nm.textContent=NAMES[key]; PROMPT=P[key].join('\n'); pr.textContent=PROMPT; panel.hidden=false;
+    history.replaceState(null,'','#'+key);
+    if(scroll) panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.agent,true)})});
+  function ok(){copy.textContent='Copied';copy.classList.add('done');setTimeout(function(){copy.textContent='Copy prompt';copy.classList.remove('done')},1600)}
+  function fallback(){var t=document.createElement('textarea');t.value=PROMPT;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){copy.textContent='Press Ctrl+C'}document.body.removeChild(t)}
+  copy.addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(PROMPT).then(ok,fallback)}else{fallback()}
+  });
+  var h=(location.hash||'').slice(1); if(NAMES[h]) show(h,false);
+})();
+</script>
+</body>
+</html>
